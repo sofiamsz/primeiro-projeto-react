@@ -5,28 +5,27 @@ import Aluno from './components/Aluno/Aluno'
 
 function App() {
 
-  const [filtro, setFiltro] = useState("todos")
+  const [filtro, setFiltro] = useState("todos") /* useState controla qual tipo de lista será exibida na tela */ 
 
   const alunosFiltrados =
     filtro === "cc"
-      ? alunos.filter((aluno) => aluno.curso === "Ciência da Computação")
+      ? alunos.filter((aluno) => aluno.curso === "Ciência da Computação") /* tipo um if else, se o filtro for "cc" filtra apenas os alunos de Ciência da Computação, caso contrário mostra todos os alunos */ 
       : alunos
 
   return (
     <>
       <h1>Lista de Alunos</h1>
 
-      <button onClick={() => setFiltro("todos")}>
+      <button onClick={() => setFiltro("todos")}> {/* quando o usuario clica no botão o setFiltro altera o estado e atualiza a interface automaticamente */}
         Mostrar Todos os Alunos
       </button>
-
       <button onClick={() => setFiltro("cc")}>
         Mostrar Apenas os da Ciência da Computação
       </button>
 
-      <h2>Total: {alunosFiltrados.length}</h2>
+      <h2>Total: {alunosFiltrados.length}</h2> {/* a propriedade length exibe o total de alunos após a aplicação do filtro */}
 
-      {alunosFiltrados.map((aluno, index) => (
+      {alunosFiltrados.map((aluno, index) => ( /*método map para percorrer o array de alunos filtrados e aparecer na tela automaticamente (renderizar) um componente Aluno para cada item da lista */
         <Aluno
           key={index}
           nome={aluno.nome}
@@ -39,57 +38,6 @@ function App() {
 }
 
 export default App
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 {/*import './App.css'
